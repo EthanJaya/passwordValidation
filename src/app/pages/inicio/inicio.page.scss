@@ -1,0 +1,22 @@
+.container {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 14px;
+}
+
+ion-card-title {
+  font-weight: 700;
+}
+
+.text {
+  margin-top: 0;
+  margin-bottom: 14px;
+  opacity: 0.85;
+  line-height: 1.35;
+}

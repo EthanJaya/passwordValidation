@@ -1,0 +1,78 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inicio"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Registro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="container">
+    <ion-card class="card">
+      <ion-card-header>
+        <ion-card-title>Formulario de registro</ion-card-title>
+        <ion-card-subtitle>Completa todos los campos</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="form" (ngSubmit)="registrar()">
+
+          <ion-item class="input" lines="full">
+            <ion-label position="stacked">Nombres completos</ion-label>
+            <ion-input formControlName="nombres" placeholder="Ej: Daniel Ethan"></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="nombres?.touched && nombres?.invalid">
+            <p class="error">Mínimo 3 caracteres</p>
+          </ion-text>
+
+          <ion-item class="input" lines="full">
+            <ion-label position="stacked">Apellidos completos</ion-label>
+            <ion-input formControlName="apellidos" placeholder="Ej: Jaya Jaramillo"></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="apellidos?.touched && apellidos?.invalid">
+            <p class="error">Mínimo 3 caracteres</p>
+          </ion-text>
+
+          <ion-item class="input" lines="full">
+            <ion-label position="stacked">Correo electrónico</ion-label>
+            <ion-input type="email" formControlName="correo" placeholder="Ej: correo@gmail.com"></ion-input>
+          </ion-item>
+
+          <ion-text color="danger" *ngIf="correo?.touched && correo?.errors?.['required']">
+            <p class="error">El correo es obligatorio</p>
+          </ion-text>
+          <ion-text color="danger" *ngIf="correo?.touched && correo?.errors?.['email']">
+            <p class="error">Formato inválido</p>
+          </ion-text>
+          <ion-text color="danger" *ngIf="correo?.touched && correo?.errors?.['noEsGmail']">
+            <p class="error">Debe terminar en @gmail.com</p>
+          </ion-text>
+
+          <ion-item class="input" lines="full">
+            <ion-label position="stacked">Contraseña</ion-label>
+            <ion-input type="password" formControlName="password" placeholder="Mínimo 6 caracteres"></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="password?.touched && password?.invalid">
+            <p class="error">Mínimo 6 caracteres</p>
+          </ion-text>
+
+          <ion-item class="input" lines="full">
+            <ion-label position="stacked">Confirmar contraseña</ion-label>
+            <ion-input type="password" formControlName="confirmarPassword"></ion-input>
+          </ion-item>
+
+          <ion-text color="danger"
+            *ngIf="(confirmarPassword?.touched || password?.touched) && form.errors?.['passwordsNoCoinciden']">
+            <p class="error">Las contraseñas no coinciden</p>
+          </ion-text>
+
+          <ion-button expand="block" size="large" type="submit" [disabled]="form.invalid">
+            Registrar
+          </ion-button>
+
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
